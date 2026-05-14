@@ -1,0 +1,401 @@
+<div class="page-title-box d-flex justify-content-between align-items-center mb-4">
+  <h4 class="mb-0 text-primary ">📑 Time Sheet</h4>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item"><a href="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Time Sheet</li>
+    </ol>
+  </nav>
+</div>
+
+<nav aria-label="breadcrumb" class="mb-10">
+  <div class="d-flex justify-content-between align-items-center bg-light p-2 rounded">
+  <ol class="breadcrumb bg-light p-1 rounded">
+
+    <li class="breadcrumb-item">
+      <a routerLink="/dashboard" class="text-decoration-none text-primary">
+         <i class="bi bi-house-door-fill me-1"></i> Dashboard
+      </a>
+    </li>
+    <li class="breadcrumb-item">
+      <a routerLink="/project" class="text-decoration-none text-primary">
+           {{ projectDetails?.project_name }}
+      </a>
+    </li>
+    <li class="breadcrumb-item">
+     <a href="javascript:void" class="text-decoration-none text-primary">
+         <!-- {{startEndYear}}  -->
+         {{fullYear}}
+      </a> 
+    </li>
+    <li *ngIf="selectedMonth" class="breadcrumb-item">
+     <a href="javascript:void" class="text-decoration-none text-primary" (click)="goBack()">
+         {{selectedMonth}}
+      </a>
+      <!-- <span *ngIf="!selectedMonth"></span> -->
+    </li>
+    
+   </ol>
+    <!-- <button 
+      class="btn btn-outline-secondary btn-sm rounded-pill px-1 shadow-sm"
+      (click)="goBack()">
+      <i class="bi bi-arrow-left-circle me-1"></i> Back
+    </button> -->
+  </div>
+</nav>
+
+<div class="card shadow-lg border-0 rounded-3">
+  <div class="row align-items-center">
+    <div class="col-md-5 ps-3">
+      <span class=" text-dark d-block mb-2 mt-2">📋 Developer Lists</span>
+      <small class="text-primary ms-3">
+        Project Name: <span class="text-dark">{{ projectDetails.project_name }}</span>
+      </small>
+      <small class="text-primary  d-block ms-3">
+        Project Type: <span class=" text-dark">{{ projectDetails.project_type }}</span>
+      </small>
+    </div>
+
+      <div class="col-md-3"><span class="text-primary">Choose Month</span>
+           <!-- *ngIf="!this.month" -->
+            <select class="form-select"  [(ngModel)]="selectedMonth" (change)="onMonthChange($event)">
+              <option value="">--Choose Month--</option>
+              <option *ngFor="let m of monthBetweenFinYear" [value]="m.month">
+                    {{ m.month }}
+              </option>
+            </select>
+      </div>
+   
+    <div class="col-md-4 d-flex justify-content-md-end justify-content-start align-items-center gap-3 mt-3 mt-md-0">
+      <span class="text-black  btn-sm px-3">
+        Total Hours: {{ totalHours || totalSum  || totalPMSSum}}
+      </span>
+      <!-- <button type="button" class="btn btn-success btn-sm px-3 me-3" (click)="exportToExcel()">
+        Export Data
+      </button> -->
+      <button
+        class="btn btn-warning btn-sm px-3 me-3"
+        title="Refresh"
+        (click)="refreshPage()">
+        <i class="bi bi-arrow-clockwise"></i>
+    </button>
+
+    </div>
+  </div>
+
+  <div class="card-body p-1">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0 table-striped table-bordered table-sm text-sm">
+        <thead class="table-dark text-light">
+          <tr>
+            <th>#</th>
+            <th>Developers</th>
+            <!-- <th>Email</th> -->
+            <th>Hours</th>
+            <th *ngIf="projectDetails.project_type != 'fixed'">Action</th>
+            <th>Status</th>
+            <!-- <th>Remarks</th> -->
+            <th *ngIf="roles === 'manager'">Notification</th>
+            <!-- <th *ngIf="projectDetails.project_type !== 'fixed'">Action</th> -->
+          </tr>
+        </thead>
+        
+        <tbody>
+          <ng-container *ngFor="let order of selectedDevelopers; let i = index">
+            <!-- 🔹 Developer Row -->
+            <tr class="border-bottom">
+              <td class="text-center">{{ i + 1 }}</td>
+              <td class="text-black">{{ order.first_name }} {{ order.last_name }}</td>
+              <!-- <td>{{ order.email }}</td> -->
+              <!-- <td><span class="badge bg-secondary">2025-26</span></td> -->
+              <!-- <td>{{ currenMonth }}</td> -->
+              <!-- [disabled]="projectDetails.project_type !== 'fixed'"-->
+              <!-- <td *ngIf="projectDetails.project_type == 'fixed'">
+                <input
+                  [disabled]="!selectedMonth && order.id != uId"
+                  type="number"
+                  class="form-control form-control-sm text-center"
+                  style="width: 20px;"
+                  (input)="updateHours(i, $event)"
+                  [(ngModel)]="order.hours"
+                  placeholder="Hrs"
+                />
+              </td>-->
+              <!-- <td *ngIf="!(projectDetails.project_type === 'fixed' && order.approval_status !== 'APPROVED' &&order.id === uId)">
+                  <span
+                    class="fw-semibold text-dark d-block"
+                    style="width: 40px;">
+                    {{ order?.hours ?? 0 }}
+                  </span>
+               </td>
+              <td *ngIf="(projectDetails.project_type == 'fixed' && order.approval_status=='APPROVED') ">
+                <span
+                  class="fw-semibold text-dark d-block"
+                  style="width:20px">
+                  {{ order.hours || 0  }}
+                </span>
+              </td>  -->
+              <td *ngIf="
+                  projectDetails.project_type === 'fixed' &&
+                  order.approval_status !== 'APPROVED' &&
+                  (
+                    roles=='manager' ||
+                    order.id === uId
+                  )
+              ">
+                <input
+                  [disabled]="!selectedMonth"
+                  type="number"
+                  class="form-control form-control-sm text-center"
+                  (input)="updateHours(i, $event)"
+                  [(ngModel)]="order.hours"
+                  placeholder="Hrs"
+                  min="0"
+                  max="500"
+                />
+              </td>
+
+              <td *ngIf="
+                projectDetails.project_type != 'fixed' ||
+                order.approval_status === 'APPROVED' ||
+                  (
+                    roles !== 'manager' &&
+                    order.id !== uId
+                  )">
+                <span
+                  class="text-black d-block"
+                  style="width: 40px">
+                  {{ order?.hours ?? 0 }}
+                </span>
+              </td>
+
+              
+              <td *ngIf="roles=='developer' && projectDetails.project_type !== 'fixed'" >
+              
+                <button 
+                  *ngIf="isPMSAllowed(order)"
+                  type="button"
+                  class="btn btn-info btn-sm text-black  rounded-pill px-3 py-1 d-inline-flex align-items-center"
+                  (click)="createPMS(order.id,order.approval_status)">
+                  <i class="bi bi-person-plus-fill me-1"></i> PMS
+                </button>
+              </td>
+
+              <td *ngIf="roles=='manager' && projectDetails.project_type !== 'fixed'" class="d-flex gap-2">
+              
+                <button 
+                  [disabled]="!selectedMonth"
+                  type="button"
+                  class="btn btn-info btn-sm text-black  rounded-pill px-3 py-1 d-inline-flex align-items-center"
+                  (click)="createPMS(order.id,order.approval_status)">
+                  <i class="bi bi-person-plus-fill me-1"></i> PMS
+                </button>
+              </td>
+              <!--*ngIf="roles=='developer' && projectDetails.project_type == 'fixed'"-->
+              <td class="text-left" *ngIf="roles=='developer'">
+                <button 
+                [disabled]="!selectedMonth || order.hours ==0 "
+                  *ngIf="order.approval_status === 'NOT_REQUESTED' && order.id === uId && projectDetails.project_type == 'fixed'"
+                  class="btn btn-primary btn-sm"
+                  (click)="sendForApproval(order)">
+                  Send for Approval
+                </button>
+
+                <span 
+                  *ngIf="order.approval_status === 'PENDING'"
+                  class="text-warning text-left">
+                  PENDING
+                </span>
+
+               
+                <span
+                  *ngIf="order.approval_status === 'APPROVED'"
+                  class="text-success text-left">APPROVED
+                </span>
+
+                <button
+                  *ngIf="order.approval_status === 'REJECTED' && order.id === uId"
+                  class="btn btn-primary btn-sm"
+                  (click)="sendForApproval(order)">
+                  Send for Approval
+                </button> &nbsp;
+
+                <!-- <span
+                  *ngIf="order.approval_status === 'REJECTED'"
+                  class="text-danger"
+                  [title]="order.remarks">
+                  REJECTED
+                </span> -->
+
+                <span 
+                  *ngIf="order.approval_status === 'REJECTED'"
+                  class="text-danger text-left"
+                  [attr.title]="order.remarks || 'Rejected by manager'">REJECTED
+                </span>
+
+                <span *ngIf="order.approval_status === 'REJECTED'">
+                  <i
+                    class="bi bi-info-circle text-primary ms-2"
+                    data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    [attr.title]="order.approval_remarks">
+                  </i>
+                </span>
+              </td>
+
+             
+              <td class="text-center" *ngIf="roles === 'manager'">
+              <div *ngIf="order.approval_status === 'PENDING'" class="d-flex gap-2">
+                <button
+                  class="btn btn-warning btn-sm"
+                  (click)="approveOrder(order)">
+                   Approve
+                </button>
+
+                <button 
+                  class="btn btn-danger btn-sm"
+                  (click)="rejectOrder(order)">
+                  Reject
+                </button>
+              </div>
+
+              
+              <span 
+                *ngIf="order.approval_status === 'APPROVED'"
+                class="text-success text-start d-block">
+                APPROVED
+              </span>
+
+              <div class="d-flex align-items-center gap-2">
+                <span
+                  *ngIf="order.approval_status === 'REJECTED'"
+                  class="text-danger">
+                  REJECTED
+                </span>
+
+                <i
+                  *ngIf="order.approval_status === 'REJECTED'"
+                  class="bi bi-info-circle text-primary"
+                  data-bs-toggle="tooltip"
+                  data-bs-placement="top"
+                  [attr.title]="order.approval_remarks">
+                </i>
+              </div>
+              </td>
+              <!-- <td [title]="order.approval_remarks">
+                {{
+                  order.approval_remarks
+                  ?.split(' ')
+                  ?.slice(0, 2)
+                  ?.join(' ')
+                }}
+                <span *ngIf="order.approval_remarks?.split(' ').length > 2">
+                  <i
+                    class="bi bi-info-circle text-primary ms-2"
+                    data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    [attr.title]="order.approval_remarks">
+                  </i>
+                </span>
+              </td> -->
+
+
+              <!-- <td *ngIf="roles=='developer'">
+                  <span class="badge bg-warning text-dark">
+                      Approval Pending
+                  </span>
+                  <span class="badge bg-success">
+                      Approved
+                  </span>
+              </td> -->
+
+              <td *ngIf="roles === 'manager'">
+                <span *ngIf="order.approval_status === 'PENDING' && !order.is_expired"
+                    class="btn btn-info text-dark">
+                    {{order.days_left}} days left 
+                </span>
+
+                <span
+                    *ngIf="order.is_expired && order.approval_status !='APPROVED' && order.approval_status !='REJECTED' "
+                    class="btn btn-danger">
+                    Approval Expired
+                </span>
+              </td>
+
+            <tr *ngIf="order.showMonths" class="bg-light">
+              <td colspan="7" class="p-3">
+                <div class="card border-0 shadow-sm rounded-3">
+                  <div class="card-header bg-secondary text-white py-2">
+                    <h6 class="mb-0">🗓️ Monthly Hours for {{ order.first_name }}</h6>
+                  </div>
+
+                  <div class="card-body p-0">
+                    <table class="table table-bordered table-sm mb-0 text-sm">
+                      <thead class="table-dark text-light text-center">
+                        <tr>
+                          <th>#</th>
+                          <th>Month</th>
+                          <th>Hours</th>
+                          <th>Remarks</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let m of order.monthlyData; let j = index">
+                          <td class="text-center">{{ j + 1 }}</td>
+                          <td>{{ m.name }}</td>
+                          <td class="text-center">
+                            <input
+                              type="number"
+                              class="form-control form-control-sm text-center"
+                              [(ngModel)]="m.hours"
+                              min="0"
+                              max="300"
+                              placeholder="0"
+                              style="width: 90px;"
+                            />
+                          </td>
+                          <td>
+                            <input
+                              type="text"
+                              class="form-control form-control-sm"
+                              [(ngModel)]="m.remarks"
+                              placeholder="Remarks (optional)"
+                            />
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div class="card-footer text-end py-2">
+                    <button
+                      class="btn btn-sm btn-success rounded-pill px-3"
+                      (click)="saveMonthlyData(order)">
+                      💾 Save Monthly Data
+                    </button>
+                  
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+      
+      <div class="d-flex justify-content-end gap-2 mt-3 me-2">
+        <button
+          type="button"
+          class="btn btn-danger rounded-pill px-4 shadow-sm"
+          (click)="goBack()">
+          <i class="bi bi-arrow-left-circle me-1"></i> Back
+        </button>
+
+        <button *ngIf="projectDetails.project_type === 'fixed'"
+          class="btn btn-primary rounded-pill px-4 shadow-sm"
+          (click)="saveProjectHours(projectId,selectedMonth)">
+          <i class="bi bi-check2-circle me-1"></i> Update
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

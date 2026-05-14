@@ -1,0 +1,269 @@
+<div class="container pt-1">
+  <div class="page-title-box d-flex justify-content-between align-items-center mb-4">
+  <h4 class="mb-0 text-primary fw-bold">📑 Time Sheet</h4>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item"><a href="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Time Sheet</li>
+    </ol>
+  </nav>
+</div>
+<nav aria-label="breadcrumb" class="mb-0">
+  <div class="d-flex justify-content-between align-items-center bg-light p-2 rounded">
+    <ol class="breadcrumb mb-0 bg-transparent p-0">
+      <li class="breadcrumb-item">
+        <a routerLink="/dashboard" class="text-decoration-none text-primary ">
+          <i class="bi bi-house-door-fill me-1"></i> Dashboard
+        </a>
+      </li>
+      <li class="breadcrumb-item">
+        <a routerLink="/project" class="text-decoration-none text-primary">
+          {{ projectName }}
+        </a>
+      </li>
+     
+    </ol>
+  </div>
+</nav>
+  <!-- Project Info Card -->
+  <div class="card shadow-sm border-0 rounded-3">
+    
+    <div class="card-header bg-white border-0 py-1">
+      <!-- <h6 class="mb-0 fw-bold text-dark ">📑Edit Project Information</h6> -->
+    </div>
+    <div class="card-body py-1">
+      <!-- <div *ngIf="showSuccess" class="alert alert-success mt-3">
+        ✅ Data updated successfully!
+     </div> -->
+    
+      <form class="row g-3" [formGroup]="editForm" (ngSubmit)="updateProject()" >
+        <fieldset class="border rounded-2 py-2">
+        <!-- <legend class="float-none w-auto px-2 fw-bold text-primary">
+          🔍 Edit Project Information:
+        </legend> -->
+       
+         <div class="row g-3">
+        <!-- <div class="col-md-12"> -->
+        <div class="col-md-6">
+          <label class="form-label fw-semibold small">Work Order ID</label>
+          <input type="text" class="form-control form-control-sm rounded-3" placeholder="WO ID" formControlName="work_order_id">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fs-6">Work Order Title</label>
+          <input type="text" class="form-control form-control-sm rounded-3" placeholder="Enter Project Name" formControlName="project_name">
+        </div>
+        <!-- </div> -->
+
+        <div class="col-md-6">
+          <label class="form-label fw-semibold small">WO Description</label>
+          <textarea rows="2" class="form-control form-control-sm rounded-3" placeholder="Enter Description" formControlName="project_description"></textarea>
+        </div>
+      
+
+         <div class="col-md-6">
+          <label class="form-label fw-semibold small">Work Order Type</label>
+          <select  class="form-control" placeholder="Select Project Type" formControlName="project_type" >
+            <option value="">--Select Project Type--</option>
+            <option value="fixed">Fixed</option>  
+            <option value="T&M">T&M</option>   
+          </select> 
+          
+        </div>
+        
+        <div class="col-md-6">
+        <label class="form-label fw-semibold small">Start Date</label>
+
+        <input
+          type="date"
+          class="form-control"
+          formControlName="start_date">
+        </div>
+
+        <div class="col-md-6">
+        <label class="form-label small">End Date</label>
+
+        <input
+          type="date"
+          class="form-control"
+          formControlName="end_date">
+      
+        </div>
+       </div>
+       
+        <!-- <div class="col-md-6">
+          <label class="form-label fw-semibold small">Financial Year</label>
+          <select class="form-select form-select-sm rounded-3" formControlName="financial_year">
+            
+           
+          </select>
+        </div> -->
+
+       
+        <!-- Update Button -->
+        <!-- <div class="col-12  mt-2"></div>
+         <div class="col-6  mt-2">
+          <button class="btn btn-danger rounded-pill px-4 shadow-sm" (click)="goBack()">
+            <i class="bi bi-check2-circle me-1"></i> Back
+          </button>
+        </div> -->
+        <div class="col-12 text-end mt-2">
+           <button class="btn btn-danger rounded-pill px-4 shadow-sm" (click)="goBack()">
+            <i class="bi bi-check2-circle me-1"></i> Back
+          </button>&nbsp;
+          <button type="submit" class="btn btn-primary rounded-pill px-4 shadow-sm">
+            <i class="bi bi-check2-circle me-1"></i> Update
+          </button>
+        </div>
+      </fieldset>
+      </form>
+    </div>
+  </div>
+  <!-- Assign Team Members -->
+  <div class="row g-4">
+
+    <!-- Developers -->
+  <div class="col-md-6">
+  <div class="card shadow-lg border-0 rounded-4">
+    <div class="card-header bg-success text-black rounded-top-4">
+      👨‍💻 Developers
+    </div>
+    <div class="card-body">
+
+      <!-- Search -->
+      <div class="mb-3 position-relative">
+        <input type="text" class="form-control rounded-pill shadow-sm"
+               placeholder="Search Developers..."
+               [formControl]="devSearchControl">
+          <div class="d-flex py-1">
+            <a routerLink="/users/create"
+              class="btn bg-success text-black rounded-pill px-4 shadow-sm ms-auto ">
+              + Add New User
+            </a>
+          </div>
+        <ul class="list-group position-absolute w-100 shadow-sm z-3" *ngIf="filteredDevelopers.length > 0">
+          <li class="list-group-item list-group-item-action bg-dark text-white"
+              *ngFor="let user of filteredDevelopers"
+              (click)="addUserToList(user)">
+            {{ user.first_name }} {{ user.last_name }}<span *ngIf="user.emp_id!=''">-{{user.emp_id}}</span> 
+          </li>
+        </ul>
+      </div>
+    <!-- Selected Developers -->
+     <div *ngIf="selectedDevelopers.length > 0" class="mb-3">
+        <div class="d-flex flex-wrap gap-2">
+          
+          <span *ngFor="let dev of selectedDevelopers"
+                class="badge bg-warning text-black rounded-pill px-3 py-2 shadow-sm d-flex align-items-center" [title]="dev.email">
+            {{dev.first_name}} {{dev.last_name}}<span *ngIf="dev.emp_id!=''">-{{dev.emp_id}}</span> 
+            <i class="bi bi-x ms-2 cursor-pointer" (click)="removeUserFromList(dev,this.projectId)"></i>
+          </span>
+        </div>
+      </div>
+
+      <!-- Involvement Table -->
+      <!-- <table class="table table-sm align-middle mt-3" *ngIf="selectedDevelopers.length > 0">
+        <thead class="table-light">
+          <tr>
+            <th>Name</th>
+            <th class="text-center">Involvement (%)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let dev of selectedDevelopers">
+            <td><i class="bi bi-person-badge text-success me-2"></i>{{ dev.first_name }} {{ dev.last_name }}</td>
+            <td class="text-center">
+              <input type="number" class="form-control form-control-sm text-center rounded-pill shadow-sm"
+                     [formControl]="dev.involvementControl"
+                     [value]="dev.involvement"
+                     min="0" max="100"
+                     (input)="dev.involvement = $any($event.target).value">
+            </td>
+          </tr>
+        </tbody>
+      </table> -->
+
+    </div>
+  </div>
+  </div>
+
+    <!-- Reviewers -->
+    <div class="col-md-6">
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-info text-black rounded-top-4">
+          🧑‍💼 Reviewers (Managers)
+        </div>
+        <div class="card-body">
+
+        <!-- Selected Reviewers -->
+        <div class="mb-3 position-relative">
+        <input type="text" class="form-control rounded-pill shadow-sm"
+               placeholder="Search Reviewers..."
+               [formControl]="reviewerSearchControl">
+          <div class="d-flex py-1">
+            <a routerLink="/users/create"
+              class="btn bg-info text-black rounded-pill px-4 shadow-sm ms-auto ">
+              + Add New User
+            </a>
+          </div>
+        <ul class="list-group position-absolute w-100 shadow-sm z-3" *ngIf="filteredReviewer.length > 0">
+          <li class="list-group-item list-group-item-action bg-dark text-white"
+              *ngFor="let user of filteredReviewer"
+              (click)="addReviewerToList(user)">
+            {{ user.first_name }} {{ user.last_name }}<span *ngIf="user.emp_id!=''">-{{user.emp_id}}</span> 
+          </li>
+        </ul>
+      </div>
+
+      <!-- Selected Developers -->
+      <div *ngIf="selectedReviewer.length > 0" class="mb-3">
+        <div class="d-flex flex-wrap gap-2">
+          <span *ngFor="let rev of selectedReviewer"
+                class="badge bg-warning text-black rounded-pill px-3 py-2 shadow-sm d-flex align-items-center" [title]="rev.email">
+            {{rev.first_name}} {{rev.last_name}}<span *ngIf="rev.emp_id!=''">-{{rev.emp_id}}</span>
+            <i class="bi bi-x ms-2 cursor-pointer" (click)="removeReviewerFromList(rev,this.projectId)"></i>
+          </span>
+        </div>
+      </div>
+
+
+        <!-- Involvement Table -->
+        <!-- <table class="table table-sm align-middle mt-3">
+            <thead class="table-light">
+              <tr>
+                <th>Name</th>
+                <th class="text-center">Involvement (%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><i class="bi bi-person-workspace text-info me-2"></i>Alice Brown</td>
+                <td class="text-center">
+                  <input type="number" class="form-control form-control-sm text-center rounded-pill shadow-sm" min="0" max="100">
+                </td>
+              </tr>
+              <tr>
+                <td><i class="bi bi-person-workspace text-info me-2"></i>Bob Lee</td>
+                <td class="text-center">
+                  <input type="number" class="form-control form-control-sm text-center rounded-pill shadow-sm" min="0" max="100">
+                </td>
+              </tr>
+            </tbody>
+          </table> -->
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer Actions --> 
+  <!-- <div class="text-center mt-4">
+    <button type="button" class="btn btn-primary rounded-pill px-4 shadow-sm me-2"  (click)="saveAssignedProjectUser()">
+      <i class="bi bi-save me-1"></i> Save
+    </button>
+    <button class="btn btn-danger rounded-pill px-4 shadow-sm" (click)="cancelAssignedUser()">
+      <i class="bi bi-x-circle me-1"></i> Cancel
+    </button>
+  </div> -->
+</div>

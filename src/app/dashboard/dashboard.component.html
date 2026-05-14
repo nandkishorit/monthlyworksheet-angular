@@ -1,0 +1,511 @@
+<div class="dashboard-bg py-4 mt-10">
+ 
+<!-- FILTER CARD -->
+  <div class="card border-0 shadow-lg rounded-4 mb-4 py-4">
+    <div class="card-body p-4">
+      <form class="row g-4" [formGroup]="filterForm">
+
+        <div class="col-md-3">
+          <label class="form-label">Financial Year</label>
+          <select class="form-select rounded-3" formControlName="year">
+            <option [ngValue]="null">All Year</option>
+            <option *ngFor="let fy of financialYears" [value]="fy">
+              {{ fy }}
+            </option>
+          </select>
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label fw-semibold">Month</label>
+          <select class="form-select rounded-3" formControlName="month">
+            <option value="">All Month</option>
+            <option *ngFor="let m of months" [value]="m">{{ m }}</option>
+          </select>
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label fw-semibold">Project</label>
+          <select class="form-select rounded-3" formControlName="project">
+            <option value="">All Projects</option>
+            <option *ngFor="let project of projectLists"
+                    [value]="project.project_name">
+              {{ project.project_name }}
+            </option>
+          </select>
+        </div>
+
+        <div class="col-md-3 d-flex align-items-end justify-content-end g-2">
+           <button type="button" class="btn btn-danger" (click)="resetFilters()">Reset</button>&nbsp;
+           <button 
+              class="btn btn-warning rounded-circle shadow-sm position-relative p-2"
+              data-bs-toggle="offcanvas"
+              data-bs-target="#notificationOffcanvas">
+
+              <!-- Bell Icon -->
+              <i class="bi bi-bell fs-5 text-dark"></i>
+
+              <!-- Notification Badge -->
+              <span *ngIf="notificationsCount > 0"
+              class="position-absolute top-0 start-100 translate-middle 
+              badge rounded-pill bg-danger text-white fw-bold notification-badge">
+              {{ notificationsCount }}
+            </span>
+
+            </button>
+
+        </div>
+
+      </form>
+    </div>
+  </div>
+  <!------------Monthly Hours----------------->
+
+  <div class="row g-1 py-2" *ngIf="roles=='manager'">
+    <div class="col-xl-4 col-md-6">
+      <div class="flip-card" (click)="isTotalHoursFlip = !isTotalHoursFlip">
+      <div class="flip-card-inner" [class.flipped]="isTotalHoursFlip">
+
+        <!-- FRONT SIDE-->
+        <div class="flip-card-front">
+        <div class="card kpi-card bg-primary-subtle text-primary border-0 rounded-4 shadow-lg">
+          <div class="card-body position-relative">
+
+            <small class="opacity-75">Total Working Hours</small>
+            <i class="bi bi-arrow-repeat fs-6 flip-trigger me-2"></i>
+               
+            <h2 class="fw-bold mt-2">
+              {{totalHoursSum}} <small>Hrs</small>
+            </h2>
+
+            <a routerLink="/users"
+                class="btn btn-info bi-people-fill p-1"
+                (click)="$event.stopPropagation()">
+              <!-- View All -->
+            </a>
+
+            <i class="bi bi-people-fill kpi-icon p-1 fs-2"></i>
+
+          </div>
+        </div>
+        </div>
+        <!-- BACK SIDE -->
+        <div class="flip-card-back">
+        <div class="card kpi-card bg-info text-white border-0 rounded-4 shadow-lg">
+          <div class="card-body text-center d-flex flex-column justify-content-center">
+
+            <h6 class="mb-2">Total Working Hours</h6>
+            <h3 class="fw-bold">
+              {{ totalHoursSum || 0 }} <small>Hrs</small>
+            </h3>
+            <i class="bi bi-people-fill kpi-icon p-1 fs-2"></i>
+            <small class="opacity-75">
+              Click anywhere to flip back
+            </small>
+
+          </div>
+        </div>
+        </div>
+      </div>
+      </div>
+    </div>
+    <div *ngIf="roles === 'manager' || roles === 'developer'"
+     [ngClass]="{
+       'col-xl-8 col-md-8': roles === 'manager',
+       'col-xl-6 col-md-6': roles === 'developer',
+      
+       'slide-out': totalHoursofUsersCount === 0 && roles === 'manager',
+       'slide-in': totalHoursofUsersCount > 0 && roles === 'manager'
+      }">
+     <div class="card kpi-card bg-danger-subtle text-danger border-0 rounded-4 shadow-lg">
+      
+      <div class="card-body overflow-auto" style="height: 205px;">
+
+      <div class="d-flex justify-content-between align-items-center mb-1">
+        <span class="mb-0">🔔 Users Working Lists</span>
+      </div>
+
+      <ul class="list-unstyled notification-list mb-0">
+        <li class="user-row d-flex justify-content-between align-items-center border-bottom py-0"
+            *ngFor="let user of totalHoursofUsers">
+          <div>
+            <a class="text-decoration-none notification-text"
+              [routerLink]="['/timesheet', user.project_id]"
+              [queryParams]="{ month: user.month }">
+
+              {{ user.first_name }}
+            </a>
+              <small class="text-muted">
+                {{ user.email }}
+              </small> -
+               <small class="text-info">
+                {{ user.project_name }}
+              </small>-
+               <small class="text-warning">
+                {{ user.month }}
+              </small>
+          </div>
+          <span class="text-dark px-3 py-1">
+            {{ user.total_hours }} <small>Hrs</small>
+          </span>
+
+        </li>
+      </ul>
+    </div>
+    </div>
+    </div> 
+  </div>
+  <!-------------Pending Approval----------------->
+  <div class="row g-1 py-2">
+    <div class="col-xl-2 col-md-6" *ngIf="roles=='developer'">
+      <div class="flip-card" (click)="isUserFlip = !isUserFlip">
+      <div class="flip-card-inner" [class.flipped]="isUserFlip">
+
+        <!-- FRONT SIDE-->
+        <div class="flip-card-front">
+        <div class="card kpi-card bg-primary-subtle text-primary border-0 rounded-4 shadow-lg">
+          <div class="card-body position-relative">
+
+            <small class="opacity-75">Total Hours</small>
+            <i class="bi bi-arrow-repeat fs-6 flip-trigger me-2"></i>
+               
+            <h2 class="fw-bold mt-2">
+              {{ projectDetails?.userCount || projectData?.userCount || 0 }}
+            </h2>
+
+            <a routerLink="/users"
+                class="btn btn-info bi-people-fill p-1"
+                (click)="$event.stopPropagation()">
+              View All
+            </a>
+
+            <i class="bi bi-people-fill kpi-icon p-1 fs-2"></i>
+
+          </div>
+        </div>
+        </div>
+        <!-- BACK SIDE -->
+        <div class="flip-card-back">
+        <div class="card kpi-card bg-info text-white border-0 rounded-4 shadow-lg">
+          <div class="card-body text-center d-flex flex-column justify-content-center">
+
+            <h6 class="mb-2">Total Hours</h6>
+            <h3 class="fw-bold">
+              {{ projectDetails?.userCount || projectData?.userCount || 0 }}
+            </h3>
+
+            <small class="opacity-75">
+              Click anywhere to flip back
+            </small>
+
+          </div>
+        </div>
+        </div>
+      </div>
+      </div>
+    </div>
+    <div class="col-xl-2 col-md-6" *ngIf="roles=='manager'">
+      <div class="flip-card" (click)="isUserFlip = !isUserFlip">
+      <div class="flip-card-inner" [class.flipped]="isUserFlip">
+
+        <!-- FRONT SIDE-->
+        <div class="flip-card-front">
+        <div class="card kpi-card bg-primary-subtle text-primary border-0 rounded-4 shadow-lg">
+          <div class="card-body position-relative">
+
+            <small class="opacity-75">Total Users</small>
+            <i class="bi bi-arrow-repeat fs-6 flip-trigger me-2"></i>
+               
+            <h2 class="fw-bold mt-2">
+              {{ projectDetails?.userCount || projectData?.userCount || 0 }}
+            </h2>
+
+            <a routerLink="/users"
+                class="btn btn-info bi-people-fill p-1"
+                (click)="$event.stopPropagation()">
+              View All
+            </a>
+
+            <i class="bi bi-people-fill kpi-icon p-1 fs-2"></i>
+
+          </div>
+        </div>
+        </div>
+        <!-- BACK SIDE -->
+        <div class="flip-card-back">
+        <div class="card kpi-card bg-info text-white border-0 rounded-4 shadow-lg">
+          <div class="card-body text-center d-flex flex-column justify-content-center">
+
+            <h6 class="mb-2">User Summary</h6>
+            <h3 class="fw-bold">
+              {{ projectDetails?.userCount || projectData?.userCount || 0 }}
+            </h3>
+
+            <small class="opacity-75">
+              Click anywhere to flip back
+            </small>
+
+          </div>
+        </div>
+        </div>
+      </div>
+      </div>
+    </div>
+    <div class="col-xl-2 col-md-6">
+      <div class="flip-card" (click)="isProjectFlip = !isProjectFlip">
+        <div class="flip-card-inner" [class.flipped]="isProjectFlip">
+          <div class="flip-card-front">
+            <div class="card kpi-card bg-success-subtle  text-success border-0 rounded-4 shadow-lg">
+              <div class="card-body position-relative">
+                <small class="opacity-75">Active Projects</small>
+                 <i class="bi bi-arrow-repeat fs-6 flip-trigger me-2 align-items-end"></i>
+                <h2 class="fw-bold mt-2" >
+                  {{ projectDetails?.projectCount || projectData?.projectCount || 0 }}
+                </h2>
+                <a routerLink="/project" class="btn btn-info bi-people-fill p-1"
+                          (click)="openNotifications()">
+                    View All
+              </a>
+                <i class="bi bi-kanban-fill kpi-icon p-1 fs-2"></i>
+              </div>
+            </div>
+          </div>
+          <!-- BACK SIDE -->
+          <div class="flip-card-back">
+            <div class="card kpi-card bg-warning text-white border-0 rounded-4 shadow-lg">
+              <div class="card-body text-center d-flex flex-column justify-content-center">
+
+                <h6 class="mb-2">Project Summary</h6>
+                
+                <h3 class="fw-bold">
+                  {{ projectDetails?.projectCount || projectData?.projectCount || 0 }}
+                </h3>
+
+                <small class="opacity-75">
+                  Click anywhere to flip back
+                </small>
+
+              </div>
+            </div>
+          </div>
+          </div>
+      </div>
+    </div>
+    <div class="col-xl-2 col-md-6">
+      <div class="flip-card" (click)="isPendingApproval = !isPendingApproval">
+        <div class="flip-card-inner" [class.flipped]="isPendingApproval">
+          <div class="flip-card-front">
+            <div class="card kpi-card bg-warning-subtle text-warning border-0 rounded-4 shadow-lg">
+              <div class="card-body position-relative">
+                <small>Pending Approval</small>
+                 <i class="bi bi-arrow-repeat fs-6 flip-trigger me-2"></i>
+                <h2 class="fw-bold mt-2">
+                  
+                  {{
+                  isFiltered
+                        ? (projectData?.approvalStatusCount || 0)
+                        : (projectDetails?.approvalStatusCount || 0)
+                  }}
+                </h2>
+                <button class="btn btn-info bi-people-fill p-1"
+                          (click)="openNotifications()">
+                    View All
+                </button>
+                <i class="bi bi-clock-history kpi-icon text-dark p-1 fs-2"></i>
+              </div>
+            </div>
+          </div>
+           <!-- BACK SIDE -->
+          <div class="flip-card-back">
+            <div class="card kpi-card bg-danger text-white border-0 rounded-4 shadow-lg">
+              <div class="card-body text-center d-flex flex-column justify-content-center">
+
+                 <h6 class="mb-2">Approv Summary</h6>
+                 
+                <h3 class="fw-bold">
+                  {{
+                  isFiltered
+                        ? (projectData?.approvalStatusCount || 0)
+                        : (projectDetails?.approvalStatusCount || 0)
+                  }}
+                </h3>
+
+                <small class="opacity-75">
+                  Click anywhere to flip back
+                </small>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="roles === 'developer'" class="col-xl-6 col-md-6">
+     <div class="card kpi-card bg-danger-subtle text-danger border-0 rounded-4 shadow-lg">
+      
+      <div class="card-body overflow-auto" style="height: 195px;">
+
+      <div class="d-flex justify-content-between align-items-center mb-1">
+        <span class="mb-0">🔔 Users Working Lists</span>
+      </div>
+
+      <ul class="list-unstyled notification-list mb-0">
+        <li class="user-row d-flex justify-content-between align-items-center border-bottom py-0"
+            *ngFor="let user of totalHoursofUsers">
+          <div>
+            <a class="text-decoration-none notification-text"
+              [routerLink]="['/timesheet', user.project_id]"
+              [queryParams]="{ month: user.month }">
+
+              {{ user.first_name }} {{ user.last_name }}
+            </a>
+              <small class="text-muted">
+                {{ user.email }}
+              </small> -
+               <small class="text-info">
+                {{ user.project_name }}
+              </small>-
+               <small class="text-warning">
+                {{ user.month }}
+              </small>
+          </div>
+          <span class="text-dark px-3 py-1">
+            {{ user.total_hours }} <small>Hrs</small>
+          </span>
+
+        </li>
+      </ul>
+    </div>
+    </div>
+    </div> 
+    <!-- [class.slide-out]="notificationsCount === 0 && roles === 'manager'" 
+         [class.slide-in]="notificationsCount > 0 && roles === 'manager'" 
+    -->
+    <div *ngIf="roles === 'manager'" class="col-xl-6 col-md-6 notification-wrapper">
+
+      <div class="card kpi-card bg-danger-subtle text-danger border-0 rounded-4 shadow-lg">
+      
+      <div class="card-body overflow-auto" style="height: 193px;">
+
+      <div class="d-flex justify-content-between align-items-center mb-1">
+        <span class="mb-0">🔔 Recent Submitted PMS</span>
+
+        <div class="text-end me-2">
+          <button class="btn btn-link p-0"
+                  (click)="openNotifications()">
+            View All
+          </button>
+        </div>
+      </div>
+
+      <ul class="list-unstyled notification-list mb-0">
+        <li class="d-flex align-items-start py-0 border-bottom"
+            *ngFor="let notificationlist of notifications">
+
+          <span class="dot bg-warning mt-0"></span>
+
+          <div class="ms-2">
+            <a class="notification-text"
+               [routerLink]="['/timesheet', notificationlist.project_id]"
+               [queryParams]="{ month: notificationlist.month }">
+
+              {{ notificationlist.first_name }} submitted PMS
+            </a>
+
+            <small class="text-primary">
+              {{ notificationlist.project_name }} -
+              {{ notificationlist.approval_requested_at | date:'dd-MM-yy' }}
+            </small>
+          </div>
+        </li>
+      </ul>
+
+      </div>
+      </div>
+    </div>
+  </div>
+
+<!-- CHART SECTION -->
+  <div class="row g-2 py-2">
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-lg rounded-4 h-800">
+        <div class="mt-3 px-2">
+          <span class="fw-bold mb-4 text-dark">📈 Monthly Total Hours</span>
+          <small class="text-warning">
+            Aggregated project effort month-wise
+          </small>
+        </div>
+
+        <apx-chart
+          class="w-100"
+          [series]="summarySeries"
+          [chart]="summaryChart"
+          [xaxis]="summaryXAxis"
+          [legend]="legend">
+        </apx-chart>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-lg rounded-4 p-4 h-800">
+      
+          <div class="mt-3 px-2">
+            <span class="fw-bold mb-4 text-dark">
+              User Contribution 
+            </span>
+          </div>
+          <!-- <select class="form-select form-select-sm w-auto rounded-3">
+            <option>January</option>
+            <option>February</option>
+          </select> -->
+        
+
+        <!-- <apx-chart
+          class="w-100"
+          [series]="userMonthSeries"
+          [chart]="userMonthChart"
+          [xaxis]="userMonthXAxis"
+          [plotOptions]="userMonthPlotOptions"
+          [tooltip]="tooltip">
+        </apx-chart> -->
+
+        <apx-chart
+          class="w-100"
+          [series]="summarySeries"
+          [chart]="summaryChart"
+          [xaxis]="summaryXAxis"
+          [legend]="legend">
+        </apx-chart>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OFFCANVAS -->
+<div class="offcanvas offcanvas-end rounded-start-4 shadow-lg"
+     tabindex="-1"
+     id="notificationOffcanvas">
+
+  <div class="offcanvas-header border-bottom">
+    <span class="">Recent Submitted PMS</span>
+    <button type="button"
+            class="btn-close"
+            data-bs-dismiss="offcanvas"></button>
+  </div>
+
+  <div class="offcanvas-body">
+    <ul class="list-group list-group-flush overflow-auto">
+      <li class="list-group-item"
+          *ngFor="let notificationlist of notifications">
+        <a
+          [routerLink]="['/timesheet', notificationlist.project_id]"
+          [queryParams]="{ month: notificationlist.month }"
+          class="text-decoration-none">
+          {{ notificationlist.first_name }} submitted PMS
+        </a>
+        <div class="small text-muted">
+          {{ notificationlist.project_name }}- {{ notificationlist.approval_requested_at | date:'dd-MM-yy' }}
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>

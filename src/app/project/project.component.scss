@@ -1,0 +1,69 @@
+fieldset {
+  border: 1.5px solid #dee2e6;  /* light grey border */
+  border-radius: 8px;
+}
+
+legend {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0d6efd; /* Bootstrap primary color */
+}
+
+.custom-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+}
+
+/* Smooth fade/scale animation */
+.animate-modal {
+  transform: scale(0.9);
+  opacity: 0;
+  transition: all 0.25s ease-in-out;
+}
+.custom-modal-overlay .modal-dialog {
+  animation: modalIn 0.3s forwards;
+}
+
+@keyframes modalIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* Avatar circle for initials */
+.avatar {
+  width: 35px;
+  height: 35px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.table-sm th,
+.table-sm td {
+    padding: 0.25rem !important;   /* padding kam */
+}
+
+.table {
+    border-spacing: 0 !important;  /* beech ka gap 0 */
+    margin-bottom: 0 !important;   /* table ke niche gap 0 */
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f2f2f2 !important; /* optional hover */
+}
+
+.work-title {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  line-height: 1 !important;
+}
+
+
+

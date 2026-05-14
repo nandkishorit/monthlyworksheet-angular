@@ -1,0 +1,76 @@
+<p>worksheet works!</p>
+
+<!-- Breadcrumb -->
+<div class="page-title-box d-flex justify-content-between align-items-center mb-4">
+  <h4 class="mb-0 text-primary fw-bold">📑 Work Orders</h4>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item"><a href="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Work Orders</li> 
+    </ol>
+  </nav>
+</div>
+
+<!-- Card -->
+<div class="card shadow-sm border-0 rounded-3 mb-4">
+  <div class="card-body">
+    <form class="row g-3" >
+      <fieldset class="border rounded-3 p-3">
+        <legend class="float-none w-auto px-2 fw-bold text-primary">
+          🔍 Upload Monthly Work Sheet
+        </legend>
+
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">📅Choose Project</label>
+          <select   class="form-control" placeholder="Select Project"  (change)="onProjectSelected($event)">
+            <option value="">--Select Project--</option>
+            <option *ngFor="let projects of projectLists" [value]="projects.project_id">{{projects.project_name}}</option>
+           
+          </select>
+        </div>    
+
+        <div class="row align-items-end">
+          <!-- File Upload -->
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Upload Work Sheet</label>
+            <input type="file" (change)="onFileSelected($event)" class="form-control mb-3" />
+          </div>
+
+          <!-- Download Excel -->
+          <div class="col-md-2 text-center">
+            <!-- <button class="btn btn-outline-primary w-100" (click)="downloadSampleExcel()">
+                ⬇ Download Sample Excel
+            </button> -->
+            <a href="/assets/files/Sample_Excel_File.xlsx"
+               class="btn btn-outline-primary w-100" download>
+              ⬇ Download Sample Excel
+            </a>
+          </div>
+
+          <!-- Upload Button -->
+          <div class="col-md-2 text-center">
+            <!-- <button type="button" class="btn btn-success w-100">
+              ⬆ Upload
+            </button> -->
+            
+            <button class="btn btn-success" 
+                    (click)="onUpload()" 
+                    [disabled]="!selectedFile">
+              ⬆ Upload
+            </button>
+          </div>
+
+          <div *ngIf="uploadMessage" class="mt-3 alert alert-info">
+             {{ uploadMessage }}
+          </div>
+          <!-- Back Button -->
+          <div class="col-md-2 text-center">
+            <button type="button" class="btn btn-danger w-100" (click)="previousPage()">
+              ⬅ Back
+            </button>
+          </div>
+        </div>
+      </fieldset>
+    </form>
+  </div>
+</div>

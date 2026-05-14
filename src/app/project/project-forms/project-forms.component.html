@@ -1,0 +1,146 @@
+<!-- Breadcrumb -->
+<div class="page-title-box d-flex justify-content-between align-items-center mb-4">
+  <h4 class="mb-0 text-primary fw-bold">📑 Work Orders</h4>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item"><a routerLink="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Work Orders</li>
+    </ol>
+  </nav>
+</div>  
+
+
+<!-- Card Form -->
+<div class="card shadow-lg border-0 rounded-3 p-4">
+  <div class="card-body">
+    <fieldset class="border rounded-3 p-2">
+    <legend class="float-none w-auto px-2 fw-bold text-primary">
+        Create Project
+    </legend>
+  
+    <div class="card-body">
+        <form [formGroup]="projectForm" (ngSubmit)="onSubmit()" class="row g-3">
+            <!-- <div class="col-md-6">
+                <label class="form-label fw-bold">Financial Year</label>
+                <select  class="form-control" placeholder="Select Work Order" formControlName="financial_year" >
+                <option value="">--Select Financial Year--</option>
+                <option *ngFor="let fy of financialYears" [value]="fy">{{ fy }}</option>
+                </select>
+                
+                <div class="text-danger small" *ngIf="projectForm.get('financial_year')?.invalid && projectForm.get('wo_id')?.touched">
+                Financial Year is required
+                </div>
+            </div> -->
+          <!-- <div class="col-md-12"> -->
+          <div class="col-md-6">
+            <label class="form-label fw-bold small">Work Order Id</label>
+            <input type="number" class="form-control" placeholder="Enter work order id" formControlName="work_order_id">
+            <div class="text-danger small" *ngIf="projectForm.get('work_order_id')?.invalid && projectForm.get('work_order_id')?.touched">
+              Work Order ID is required
+            </div>
+           </div>
+          
+          <div class="col-md-6">
+              <label class="form-label fw-bold small">Work Order Title</label>
+              <input type="text" class="form-control" placeholder="Enter work order Title" formControlName="project_name">
+              <div class="text-danger small" *ngIf="projectForm.get('project_name')?.invalid && projectForm.get('project_name')?.touched">
+              Project Name is required
+              </div>
+          </div>
+        
+          <!-- <div class="col-md-6">
+              <label class="form-label fw-bold small">Work Order Title</label>
+              <select  class="form-control" placeholder="Select Project Name" formControlName="project_name" >
+              <option value="">--Select Project Name--</option>
+              <option value="others">Others</option>
+              <option *ngFor="let project of projectData" [value]="project.project_name" >{{project.project_name}}</option>
+              </select>
+        
+              <div class="text-danger small" *ngIf="projectForm.get('wo_id')?.invalid && projectForm.get('project_name')?.touched">
+              Project Name is required
+              </div>
+          </div> -->
+
+          <!-- <div class="col-md-6"  *ngIf="isLoading && projectForm.get('project_name')?.value === 'others'">
+            <label class="form-label fw-bold small">Enter new work order name</label>
+                <input type="text" class="form-control" placeholder="Enter project name" formControlName="other_project_name" >
+        
+            <div class="text-danger small" *ngIf="projectForm.get('project_name')?.invalid && projectForm.get('project_name')?.touched">
+            Project Name is required
+            </div>
+          </div> -->
+
+          <div class="col-md-6">
+            <label class="form-label fw-bold small">WO Description</label>
+            <!-- <select class="form-control" placeholder="select project description" formControlName="project_description">
+              <option value="">--Select Developer Name--</option>
+              <option *ngFor="let project of projectData">{{project.project_description}}</option>
+            </select> -->
+            <!-- <input type="text" class="form-control" placeholder="Enter wo name" formControlName="project_description"> -->
+            <textarea rows="4" class="form-control" placeholder="Enter Description" formControlName="project_description"></textarea>
+            </div>
+
+          
+          <!-- </div> -->
+          <!-- Work Time -->
+         
+          <div class="col-md-6">
+            <label class="form-label fw-bold small">Work Order Type</label>
+              <select  class="form-control" placeholder="Select Project Type" formControlName="project_type" >
+                <option value="">--Select WO Type--</option>
+                <option value="fixed">Fixed</option>
+                <option value="T&M">T&M</option>
+              </select>
+            <div class="text-danger small" *ngIf="projectForm.get('work_order_id')?.invalid && projectForm.get('work_order_id')?.touched">
+              Work Order ID is required
+            </div>
+          </div>
+ 
+
+          <!-- Developers -->
+          
+           <div class="col-md-6">
+            <label class="form-label fw-bold small">Start Date</label>
+
+            <input
+              type="date"
+              class="form-control"
+              formControlName="start_date">
+
+
+            <div class="text-danger small"
+                *ngIf="projectForm.get('start_date')?.invalid &&
+                        projectForm.get('start_date')?.touched">
+              Start Date is required
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold small">End Date</label>
+
+            <input
+              type="date"
+              class="form-control"
+              formControlName="end_date">
+
+
+            <div class="text-danger small"
+                *ngIf="projectForm.get('end_date')?.invalid &&
+                        projectForm.get('end_date')?.touched">
+              End Date is required
+            </div>
+          </div>
+        
+        <!-- Submit Button -->
+          <div class="col-12 text-end">
+              <button class="btn btn-danger rounded-pill px-4 shadow-sm" (click)="goBack()">
+                <i class="bi bi-check2-circle me-1"></i> Back
+              </button>&nbsp;
+              <button class="btn btn-primary rounded-pill px-4 shadow-sm" type="submit" [disabled]="projectForm.invalid">
+              🚀 Submit 
+              </button>
+          </div>
+        </form>
+    </div>
+  </fieldset>
+  </div>
+</div>

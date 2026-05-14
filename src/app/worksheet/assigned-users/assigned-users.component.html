@@ -1,0 +1,97 @@
+<!-- Breadcrumb -->
+<div class="page-title-box d-flex justify-content-between align-items-center mb-4">
+  <h4 class="mb-0 text-primary fw-bold">📑 Work Sheet</h4>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item"><a href="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Work Sheet</li>
+    </ol>
+  </nav>
+</div>
+
+<div class="card shadow-sm border-0 rounded-3 mb-4">
+  <div class="card-body">
+    
+    <form class="row g-3" >
+      <fieldset class="border rounded-3 p-3">
+        <legend class="float-none w-auto px-2 fw-bold text-primary">
+          🔍 Search Criteria
+        </legend>
+
+        <div class="row g-3">
+          <!-- Financial Year -->
+          <div class="col-md-3">
+            <label class="form-label fw-semibold">Financial Year</label>
+             <select class="form-select" >
+            <!-- <select class="form-select" formControlName="year"> -->
+              <!-- <option *ngFor="let fy of financialYears" [value]="fy">{{ fy }}</option> -->
+               <option value="2025-26">2025-26</option>
+            </select>
+          </div>
+
+          <!-- Project -->
+          <div class="col-md-3">
+            <label class="form-label fw-semibold">Project</label>
+            <!-- <input type="text" class="form-control" placeholder="Search Project"
+                   formControlName="project"> -->
+            <input type="text" class="form-control" placeholder="Search Project">
+          </div>
+
+          <!-- Reset Button -->
+          <div class="col-md-3 d-flex align-items-end">
+            <!-- <button type="button" class="btn btn-danger" (click)="resetFilters()">Reset</button> -->
+            <button type="button" class="btn btn-danger" >Reset</button>
+          </div>
+        </div>
+      </fieldset>
+    </form>
+
+  </div>
+</div>
+
+<div class="card shadow-lg border-0 rounded-3">
+ 
+
+  <!-- Table -->
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0 table-striped table-bordered">
+        <thead class="table-dark text-light">
+          <tr>
+            <th class="text-center">#</th>
+            <th>Project Name</th>
+            <th>Email Id </th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of assignedUsers; let i = index" class="border-bottom">
+            <td class="text-center fw-bold">{{ i + 1 }}</td>
+            
+             <td >{{ order.project_name }}</td>
+             <td >{{ order.developer_email}}</td>
+          
+            <!-- <td>
+              <button type="button" 
+                  class="btn btn-warning btn-sm shadow-sm rounded-pill px-3 py-1 d-inline-flex align-items-center"
+                  (click)="editWorkOrder(order.Developer)">
+            <i class="bi bi-person-plus-fill me-1"></i> Edit
+          </button></td> -->
+          <td>
+              <button type="button" 
+                  class="btn btn-warning btn-sm shadow-sm rounded-pill px-3 py-1 d-inline-flex align-items-center"
+                  (click)="editWorkOrder(order.Developer)">
+            <i class="bi bi-person-plus-fill me-1"></i> Edit
+          </button></td>
+          </tr>
+          <!-- <tr *ngIf="workSheetList.length === 0">
+            <td colspan="5" class="text-center text-muted py-3">
+              🚫 No Assigned User Found
+            </td>
+          </tr> -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+

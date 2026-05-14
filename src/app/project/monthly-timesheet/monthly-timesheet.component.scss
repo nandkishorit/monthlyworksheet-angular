@@ -1,0 +1,11 @@
+.table td,
+.table th {
+  padding: 4px 8px;   /* default ~12px hota hai */
+  line-height: 1.2;  /* row ki height aur kam karega */
+}
+
+
+.table tbody tr td {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}

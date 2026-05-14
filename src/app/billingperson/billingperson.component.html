@@ -1,0 +1,67 @@
+<!-- Breadcrumb -->
+<div class="page-title-box d-flex justify-content-between align-items-center mb-4">
+  <h4 class="mb-0 text-primary">👥 Billing Person</h4>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item"><a href="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Billing Person</li>
+    </ol>
+  </nav>
+</div>
+
+<!-- Card -->
+<div class="card shadow-lg border-0 rounded-3">
+  <!-- Header -->
+  <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center py-3">
+    <span class="mb-0 text-dark">
+      📋 User List
+    </span>
+    <div class="d-flex align-items-center gap-3">
+      <span class="badge bg-primary px-3 py-2">
+        Total: {{ billingPersonData.length }}
+      </span>
+      <button type="button" class="btn btn-success btn-sm px-3" (click)="createUsers()">
+        + Create User
+      </button>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0 table-striped table-bordered table-sm text-sm">
+        <thead class="table-dark text-light">
+          <tr>
+             <th class="text-center">#</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Emp Id</th>
+            <th>Roles</th>
+            <!-- <th>Assigned WO ID</th> -->
+            <th>Job Type</th>
+            <!-- <th>Created At</th> -->
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let person of billingPersonData; let i = index" class="border-bottom">
+             <td class="text-center ">{{ i + 1 }}</td>
+            <td class="text-black">{{ person.first_name }}</td>
+            <td class="text-black">{{ person.last_name }}</td>
+            <td>{{ person.email }}</td>
+            <td>{{ person.emp_id || 'N/A' }}</td>
+            <td><span class="text-warning">{{ person.roles }}</span></td>
+            <!-- <td><span class="badge bg-warning text-dark">{{ person.work_order_id }}</span></td> -->
+            <td><span class="text-info">{{ person.job_type }}</span></td>
+            <!-- <td>{{ person.created_at | date:'dd MMM yyyy' }}</td> -->
+          </tr>
+          <tr *ngIf="billingPersonData.length === 0">
+            <td colspan="6" class="text-center text-muted py-3">
+              🚫 No Users Found
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

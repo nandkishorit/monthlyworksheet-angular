@@ -1,0 +1,107 @@
+<!-- Breadcrumb -->
+<div class="page-title-box d-flex justify-content-between align-items-center mb-4">
+  <h4 class="mb-0 text-primary fw-bold">📑 Users </h4>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item"><a routerLink="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Users</li>
+    </ol>
+  </nav>
+</div>  
+
+
+<!-- Card Form -->
+<div class="card shadow-lg border-0 rounded-3 p-4">
+    <div class="card-body">
+    <fieldset class="border rounded-3 p-2">
+    <legend class="float-none w-auto px-2 fw-bold text-primary">
+        Create User
+    </legend>
+    <!-- <div class="card-header  text-white rounded-3">
+        <label class="form-label fw-bold ">Create User</label>
+    </div> -->
+
+    <div class="card-body">
+        <form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label fw-bold small">First Name</label>
+                <input type="text" class="form-control" placeholder="Enter first name" formControlName="first_name" >
+            
+                <div class="text-danger small" *ngIf="userForm.get('first_name')?.invalid && userForm.get('first_name')?.touched">
+                Fisrt Name is required
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label fw-bold small">Last Name</label>
+                <input type="text" class="form-control" placeholder="Enter Last name" formControlName="last_name" >
+            
+                <div class="text-danger small" *ngIf="userForm.get('last_name')?.invalid && userForm.get('last_name')?.touched">
+                Last Name is required
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label fw-bold small">Email Id</label>
+                <input type="text" class="form-control" placeholder="Enter email Id" formControlName="email">
+                <div class="text-danger small" *ngIf="userForm.get('email')?.invalid && userForm.get('email')?.touched">
+                Work Order ID is required
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label fw-bold small">Emp Id</label>
+                <input type="text" class="form-control" placeholder="Enter email Id" formControlName="emp_id">
+                
+            </div>
+
+
+            <div class="col-md-4"> 
+                <label class="form-label fw-bold small">Roles</label>
+                <select  class="form-control" placeholder="Select Roles" formControlName="roles" >
+                    <option value="" Selected>--Select Roles--</option>
+                    <option value="developer" Selected>Developer</option>
+                    <option value="manager">Manager</option>
+                </select>
+                <div class="text-danger small" *ngIf="userForm.get('roles')?.invalid && userForm.get('roles')?.touched">
+                Roles is required
+                </div>
+            </div>
+
+            <!-- Work Time -->
+            <!-- <div class="col-md-6">
+                <label class="form-label fw-bold">Work Order Id</label>
+            
+                <select  class="form-control" placeholder="Select Work Order" formControlName="work_order_id" >
+                    <option value="">--Select Work Order--</option>
+                    <option *ngFor="let project of projectDetails" [value]="project.work_order_id" >{{project.work_order_id}}-{{project.project_name}}</option>
+                </select>
+                <div class="text-danger small" *ngIf="userForm.get('work_order_id')?.invalid && userForm.get('work_order_id')?.touched">
+                Work Order ID is required
+                </div>
+            </div> -->
+
+            <div class="col-md-4">
+                <label class="form-label fw-bold small">Job Type</label>
+                <select  class="form-control" placeholder="Select Job Type" formControlName="job_type" >
+                    <option value="On-Role" Selected>On-Role</option>
+                    <option value="Third-Party">Third-Party</option>
+                </select>
+                <div class="text-danger small" *ngIf="userForm.get('job_type')?.invalid && userForm.get('work_order_id')?.touched">
+                Job Type is required
+                </div>
+            </div>
+            <!-- Submit Button -->
+            <div class="col-12 text-end">
+                <button class="btn btn-danger rounded-pill px-4 shadow-sm" (click)="goBack()">
+                    <i class="bi bi-check2-circle me-1"></i> Back
+                </button>&nbsp;
+                <button class="btn btn-primary rounded-pill px-4 shadow-sm" type="submit" [disabled]="userForm.invalid">
+                🚀 Submit 
+                </button>
+            </div>
+        </form>
+    </div>
+    </fieldset>
+    </div>
+</div>

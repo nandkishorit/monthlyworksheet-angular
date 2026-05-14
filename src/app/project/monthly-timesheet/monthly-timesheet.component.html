@@ -1,0 +1,264 @@
+<div class="page-title-box d-flex justify-content-between align-items-center mb-4">
+  <h4 class="mb-0 text-primary fw-bold">📑 Time Sheet</h4>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item"><a href="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Time Sheet</li>
+    </ol>
+  </nav>
+</div>
+
+<!-- <div class="card shadow-sm border-0 rounded-3 mb-4">
+  <div class="card-body">
+    
+    <form class="row g-3" [formGroup]="projectForm">
+      <fieldset class="border rounded-3 p-2">
+        <legend class="float-none w-auto px-2 fw-bold text-primary">
+          🔍 Search Criteria
+        </legend>
+
+        <div class="row g-3">
+         
+          <div class="col-md-3">
+            <label class="form-label fw-semibold">Financial Year</label>
+            <select class="form-select" formControlName="financial_year" (change)="onFinYearChange($event)">
+             
+                <option *ngIf="startEndYear" [value]="startEndYear">
+                  {{ startEndYear }}
+                </option>
+            </select>
+          </div>
+
+       
+        <div class="col-md-3">
+            <label class="form-label fw-semibold">Month</label>
+            <select class="form-select"  (change)="onMonthChange($event)">
+              <option value="1">All Month</option>
+              
+              <option *ngFor="let m of monthBetweenFinYear" [value]="m.month">
+                    {{ m.month }}
+              </option>
+            </select>
+        </div>
+
+         
+          <div class="col-md-3 d-flex align-items-end">
+           
+          </div>
+        </div>
+      </fieldset>
+    </form>
+
+  </div>
+</div> -->
+
+<nav aria-label="breadcrumb" class="mb-2">
+  <div class="d-flex justify-content-between align-items-center bg-light p-2 rounded">
+     
+    <ol class="breadcrumb mb-0 bg-transparent p-0">
+      <li class="breadcrumb-item">
+        <a routerLink="/dashboard" class="text-decoration-none text-primary ">
+          <i class="bi bi-house-door-fill me-1"></i> Dashboard
+        </a>
+      </li>
+   
+      <li class="breadcrumb-item">
+        <a routerLink="/project" class="text-decoration-none text-primary ">
+          {{ projectDetails?.project_name }}
+        </a>
+      </li>
+      <li class="breadcrumb-item">
+        <a href="javascript:void" class="text-decoration-none text-primary">
+         <!-- {{startEndYear}} -->
+          {{fullYear}}
+      </a>
+         
+      </li>
+    </ol>
+    <!-- <div class="d-flex justify-content-between align-items-center mt-1">
+      <h6 class="mb-0 text-dark">
+        🧮 <strong>Total Hours:</strong> {{  totalWorkHours || 0  }} Hrs
+      </h6>
+    </div> -->
+    <!-- Right Side: Back Button -->
+    <div class="d-flex justify-content-between align-items-center mb-0">
+
+      <button
+        class="btn btn-danger btn-sm rounded-pill px-4 d-flex align-items-center"
+        (click)="goBack()">
+        <i class="bi bi-arrow-left-circle me-1"></i>
+        Back
+      </button>
+      &nbsp;
+      <button
+        class="btn btn-primary btn-sm rounded-pill px-3 d-flex align-items-center"
+        (click)="addMonthlyTimeSheet(projectId)">
+        <i class="bi bi-plus-circle me-1"></i>
+        Add TimeSheet
+      </button>
+
+    </div>
+  </div>
+</nav>
+
+<div class="card shadow-lg border-0 rounded-3 ">
+  <div class="card-body">
+  <!-- <div class="table-responsive">
+      <table class="table table-striped table-hover align-middle text-center border">
+        <thead class="table-dark text-light text-white">
+          <tr>
+            <th style="width: 80px;">#</th>
+            <th>Month</th>
+            <th>Total Hours (Hrs)</th>
+            <th style="width: 180px;">Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+         <tr *ngFor="let m of filteredMonths; let i = index">
+        <td>{{ i + 1 }}</td>
+
+        <td class="fw-semibold text-dark">
+          {{ m.month }}
+        </td>
+
+        <td>
+          <input
+            disabled
+            type="number"
+            class="form-control form-control-sm text-center mx-auto"
+            style="width: 100px;"
+            placeholder="0"
+            [value]="monthHours[m.month] || 0"
+            min="0"
+            max="300"
+          />
+        </td>
+
+      <td>
+        <div class="d-flex justify-content-center gap-2">
+          <button
+            type="button"
+            class="btn btn-sm btn-outline-primary rounded-pill px-3"
+            (click)="createWorkTime(projectId, m.month, i)">
+            <i class="bi bi-pencil-square me-1"></i> Edit
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+            <i class="bi bi-eye me-1"></i> View
+          </button>
+        </div>
+      </td>
+         </tr>
+
+        </tbody>
+      </table>
+    </div> -->
+  <div class="table-responsive">
+    
+  <table class="table table-striped table-sm table-hover align-left  border">
+    <thead class="table-dark">
+      <tr>
+        <th>#</th>
+        <th>Month</th>
+        <th>Total Hours (Hrs)</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+ 
+    <tbody *ngIf="rows && rows.length > 0; else noData">
+      <tr *ngFor="let row of rows; let i = index">
+        <td >{{ i + 1 }}</td>
+        <td class="text-left">
+          <span
+            *ngIf="!row.isEdit"
+            class="text-dark d-inline-block"
+            style="width:120px"
+          >
+            {{ row.month }}
+          </span>
+
+          <!-- <input
+            *ngIf="row.isEdit"
+            type="text"
+            class="form-control form-control-sm text-center mx-auto"
+            style="width:120px"
+            [(ngModel)]="row.month"
+            placeholder="Enter month"
+          /> -->
+        </td>
+
+        <td class="text-left">
+          <span
+            *ngIf="!row.isEdit"
+            class="fw-semibold text-dark d-inline-block"
+            style="width:100px">
+            {{ row.hours }}
+          </span>
+
+          <!-- <input
+            *ngIf="row.isEdit"
+            type="number"
+            class="form-control form-control-sm text-center mx-auto"
+            style="width:100px"
+            [(ngModel)]="row.hours"
+            min="0"
+            max="300"
+          /> -->
+        </td>
+
+        <td>
+          <button
+            *ngIf="!row.isEdit"
+            type="button"
+            class="btn btn-warning btn-sm shadow-sm rounded-pill px-3 py-1 d-inline-flex align-items-center"
+            [disabled]="!row.month || row.month.trim() === ''"
+            (click)="createWorkTime(projectId, row.month, i)">
+            Edit
+          </button> 
+          &nbsp;
+          <!-- <button
+            *ngIf="!row.isEdit"
+            type="button"
+            class="btn btn-warning btn-sm shadow-sm rounded-pill px-3 py-1 d-inline-flex align-items-center"
+            [disabled]="!row.month || row.month.trim() === ''"
+            (click)="deleteWorkTime(projectId, row.month, i)"
+          >
+            Delete
+          </button> -->
+        </td>
+
+         
+      </tr>
+    </tbody>
+
+    <!-- No data state -->
+    <ng-template #noData>
+      <tbody>
+        <tr>
+          <td colspan="4" class="text-center text-muted py-3">
+            No data available
+          </td>
+        </tr>
+      </tbody>
+    </ng-template>
+
+    <ng-template #noData>
+      <tr>
+        <td colspan="4" class="text-center text-muted">
+          No data available
+        </td>
+      </tr>
+    </ng-template>
+  </table>
+  </div>
+
+  <!-- <div class="text-end mt-2">
+      <button class="btn btn-primary btn-sm" (click)="addRow()">
+        + Add Row
+      </button>
+  </div> -->
+  </div>
+</div>

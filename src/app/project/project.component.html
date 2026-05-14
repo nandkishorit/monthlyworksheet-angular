@@ -1,0 +1,142 @@
+<!-- Breadcrumb -->
+
+<div class="page-title-box d-flex justify-content-between align-items-center mb-4">
+  <h4 class="mb-0 text-primary fw-bold">📑 Work Orders</h4>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item"><a href="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Work Orders</li>
+    </ol>
+  </nav>
+</div>
+
+<nav aria-label="breadcrumb" class="mb-0">
+  <div class="d-flex justify-content-between align-items-center bg-light p-2 rounded">
+  <ol class="breadcrumb bg-light p-1 rounded">
+   <li class="breadcrumb-item">
+      <a routerLink="/dashboard" class="text-decoration-none text-primary">
+         <i class="bi bi-house-door-fill me-1"></i> Dashboard
+      </a>
+    </li>
+    <li class="breadcrumb-item">WorkOrder</li>
+  </ol>
+  </div>
+</nav>
+
+<div class="card shadow-lg border-0 rounded-3">
+  
+  <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center p-0">
+   
+    <div class="card-body">
+   
+      <form class="row g-4" [formGroup]="filterForm">
+        <!-- <fieldset class="border rounded-3 p-2"> -->
+          <div class="row g-3">
+            <div class="col-md-3">
+              <!-- <label class="form-label fw-semibold">Financial Year</label> -->
+              <select class="form-select" formControlName="year">
+                <option [ngValue]="null">All Year</option>
+                <option *ngFor="let fy of financialYears" [value]="fy">{{ fy }}</option>
+              </select>
+            </div>
+
+            <div class="col-md-3">
+                <!-- <label class="form-label fw-semibold">Project</label> -->
+                <input type="text" class="form-control" placeholder="Search Project"
+                      formControlName="project">
+            </div>
+
+          <div class="col-md-3 d-flex align-items-end">
+              <button type="button" class="btn btn-danger" (click)="resetFilters()">Reset</button>
+          </div>
+          <div class="col-md-3  align-items-end">
+            <button type="button" *ngIf="roles === 'manager'" class="btn btn-success" (click)="createProject()">
+              + Create Project
+            </button>
+          </div>
+          </div> 
+        <!-- </fieldset> -->
+      </form>
+    </div>
+    
+  </div>
+
+  <!-- Table -->
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0 table-striped table-bordered table-sm text-sm">
+        <thead class="table-dark text-light">
+          <tr>
+            <!-- <th class="text-center">#</th> -->
+            <th>WO</th>
+            <th>WO Title</th>
+            <th>Type</th>
+            <th>Financial Year</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+           
+            <!-- <th>Description</th> -->
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of projectDataList; let i = index" class="border-bottom">
+            <!-- <td class="text-center fw-bold">{{ i + 1 }}</td> -->
+            <td><span class="text-danger">{{ order.work_order_id }}</span></td>
+            <td class="text-black text-primary">{{ order.project_name }}</td>
+            <!-- <td>{{ order.project_description }}</td> -->
+            <td>{{ order.project_type }}</td>
+            <td>{{ order.financial_year }}</td>
+            <td><span class="text-primary">{{ order.start_date | date:'dd-MM-yyyy' }}</span></td>
+            <td><span class="text-primary">{{ order.end_date | date:'dd-MM-yyyy' }}</span></td>
+            
+            
+                <td class="d-flex gap-2">
+               
+                <!-- Assign Button -->
+                <button type="button" *ngIf="roles === 'manager'"
+                        class="btn btn-warning btn-sm shadow-sm rounded-pill px-3 py-1 d-inline-flex align-items-center"
+                        (click)="editProject(order.id)">
+                  <i class="bi bi-person-plus-fill me-1"></i> Edit
+                </button>
+
+                <button type="button" 
+                        class="btn btn-primary btn-sm shadow-sm rounded-pill px-3 py-1 d-inline-flex align-items-center"
+                        (click)="createTime(order.id)">
+                  <i class="bi bi-person-plus-fill me-1"></i>TimeSheet
+                </button>
+
+                 <button type="button" *ngIf="roles === 'manager'"
+                        class="btn btn-danger btn-sm shadow-sm rounded-pill px-3 py-1 d-inline-flex align-items-center"
+                        (click)="deleteProject(order.id)">
+                  <i class="bi bi-person-plus-fill me-1"></i>delete
+                </button>
+
+                <!-- <button type="button" 
+                        class="btn btn-warning btn-sm shadow-sm rounded-pill px-3 py-1 d-inline-flex align-items-center"
+                        (click)="projectContract(order.id)">
+                  <i class="bi bi-person-plus-fill me-1"></i>Project Contract
+                </button> -->
+
+          <!-- Assigned Users Button -->
+          <!-- <button type="button" 
+                  class="btn btn-outline-primary btn-sm shadow-sm rounded-pill px-3 py-1 d-inline-flex align-items-center"
+                  (click)="viewAssignedUsers(order.id)">
+            <i class="bi bi-people-fill me-1"></i> Assigned Users
+          </button> -->
+
+          </td>
+
+          </tr>
+          <tr *ngIf="projectDataList.length === 0">
+            <td colspan="5" class="text-center text-muted py-3">
+              🚫 No Projects Found
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+

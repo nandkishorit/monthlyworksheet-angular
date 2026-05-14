@@ -1,0 +1,162 @@
+
+<div class="page-title-box d-flex justify-content-between align-items-center mb-4">
+  <h4 class="mb-0 text-primary fw-bold">📑 Work Orders</h4>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item"><a routerLink="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Work Orders</li>
+    </ol>
+  </nav>
+</div>  
+
+
+<div class="card shadow-lg border-0 rounded-3 p-2">
+  <div class="card-header  text-white rounded-2">
+    <h6 class="mb-0">Create Project Contract Duration</h6>
+  </div>
+  
+ <div class="card-body">
+  <form class="row g-2" [formGroup]="projectContractForm" (ngSubmit)="onSubmit()">
+
+    <!-- Financial Year -->
+    <div class="col-md-4">
+      <label class="form-label fw-bold">
+        Financial Year <span class="text-danger">*</span>
+      </label>
+
+      <select class="form-control"
+              formControlName="financial_year"
+              (change)="onFinancialYearChange($event)">
+        <option value="">--Choose Financial Year--</option>
+        <option *ngFor="let fy of financialYears" [value]="fy">{{ fy }}</option>
+      </select>
+
+      <small class="text-danger d-block mt-1"
+        *ngIf="projectContractForm.get('financial_year')?.touched &&
+               projectContractForm.get('financial_year')?.invalid">
+        Financial Year is required
+      </small>
+    </div>
+
+    <!-- Start Date -->
+    <div class="col-md-4">
+      <label class="form-label fw-bold">
+        Start Date <span class="text-danger">*</span>
+      </label>
+
+      <select class="form-control" formControlName="start_date">
+        <option value="">--Choose Start Date--</option>
+        <option *ngFor="let m of monthsList" [value]="m">{{ m }}</option>
+      </select>
+
+      <small class="text-danger d-block mt-1"
+        *ngIf="projectContractForm.get('start_date')?.touched &&
+               projectContractForm.get('start_date')?.invalid">
+        Start Date is required
+      </small>
+    </div>
+
+    <!-- End Date -->
+    <div class="col-md-4">
+      <label class="form-label fw-bold">
+        End Date <span class="text-danger">*</span>
+      </label>
+
+      <select class="form-control" formControlName="end_date">
+        <option value="">--Choose End Date--</option>
+        <option *ngFor="let m of nextMonthFinanacialList" [value]="m">{{ m }}</option>
+      </select>
+
+      <small class="text-danger d-block mt-1"
+        *ngIf="projectContractForm.get('end_date')?.touched &&
+               projectContractForm.get('end_date')?.invalid">
+        End Date is required
+      </small>
+    </div>
+
+    <!-- Buttons -->
+    <div class="col-12 text-end mt-3">
+      <button type="button"
+              class="btn btn-danger rounded-pill px-4 shadow-sm"
+              (click)="goBack()">
+        Back
+      </button>
+      &nbsp;
+      <button class="btn btn-primary rounded-pill px-4 fw-bold"
+              type="submit"
+              [disabled]="projectContractForm.invalid">
+        🚀 Submit
+      </button>
+    </div>
+
+  </form>
+</div>
+
+
+<div class="card shadow-lg border-0 rounded-3 p-2">
+  <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center py-2">
+    <span class="mb-0 fw-bold text-dark">
+      📋 Project Contract Duration List
+    </span>
+    <div class="d-flex align-items-center gap-3">
+      <span class="badge rounded-pill bg-primary px-3 py-1">
+        Total: {{ projectContractList.length }}
+      </span>
+     
+    </div>
+  </div>
+
+
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0 table-striped table-bordered table-sm text-sm">
+        <thead class="table-dark text-light">
+          <tr>
+           
+            <th>Project Name</th>
+            <th>Financial Year</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let contractlist of projectContractList; let i = index" class="border-bottom">
+           
+            <td><span class="badge bg-info text-dark">{{ contractlist.project_name }}</span></td>
+            <td>{{ contractlist.financial_year }}</td>
+            <td><span class="fw-semibold text-primary">{{ contractlist.start_date }}</span></td>
+            <td class="fw-semibold text-primary">{{ contractlist.end_date }}</td>
+            <th>
+              <ng-container *ngIf="contractlist.status == 1; else closedStatus">
+                  <span class="badge bg-success">Running</span>
+              </ng-container>
+
+              <ng-template #closedStatus>
+                  <span class="badge bg-danger">Closed</span>
+              </ng-template>
+            </th>
+            <td class="d-flex gap-2">
+             <button type="button" 
+                  class="btn btn-warning btn-sm shadow-sm rounded-pill px-3 py-1 d-inline-flex align-items-center"
+                  (click)="markAsComplete(contractlist.project_id,contractlist.financial_year)">
+                  <i class="bi bi-person-plus-fill me-1"></i> Mark As Complete
+                </button>
+
+                <button type="button" 
+                        class="btn btn-warning btn-sm shadow-sm rounded-pill px-3 py-1 d-inline-flex align-items-center"
+                      (click)="monthlyTimesheet(contractlist.project_id,contractlist.financial_year)">
+                  <i class="bi bi-person-plus-fill me-1"></i>TimeSheet
+                </button>
+            </td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+  
+</div>

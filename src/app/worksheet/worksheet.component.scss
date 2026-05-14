@@ -1,0 +1,24 @@
+.status-select.approved {
+  background-color: #28a745 !important; /* Green */
+  color: #fff !important;
+  font-weight: bold;
+}
+
+.status-select.pending {
+  background-color: #ffc107 !important; /* Yellow */
+  color: #000 !important;
+  font-weight: bold;
+}
+
+/* Keep color visible even when disabled */
+.status-select:disabled.approved {
+  opacity: 1 !important;
+  background-color: #28a745 !important;
+  color: #fff !important;
+}
+
+.status-select:disabled.pending {
+  opacity: 1 !important;
+  background-color: #ffc107 !important;
+  color: #000 !important;
+}

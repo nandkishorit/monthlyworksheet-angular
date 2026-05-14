@@ -1,0 +1,16 @@
+.weekend-row {
+  background-color: #e9ecef; /* light grey */
+  color: #000; /* text black */
+}
+
+/* Remove hover effect on weekend rows */
+.weekend-row:hover {
+  background-color: #e9ecef; /* same grey */
+  color: #000;
+}
+
+.hours-input{
+  width: 55px;       
+  padding: 2px 4px;
+  font-size: 12px;
+}

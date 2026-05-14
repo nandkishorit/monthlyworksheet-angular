@@ -1,0 +1,158 @@
+
+<div class="page-title-box d-flex justify-content-between align-items-center mb-4">
+  <h4 class="mb-0 text-primary fw-bold">📑 Time Sheet</h4>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item"><a href="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Time Sheet</li>
+    </ol>
+  </nav>
+</div>
+
+<!-- {{ currentYear }} -->
+<div class="card shadow-lg border-0 rounded-3">
+  <div class="card-header bg-dark text-white py-0 d-flex justify-content-between align-items-center">
+    <span class="mb-0 text-white rounded" >
+    🗓️ Work Log -  {{month}} 
+    </span>
+    <span class="mb-0 text-white  p-2 rounded" >
+     Total Hours - {{ getTotalHours() || totalHours }}
+    </span>
+  
+    <div class="form-check form-switch text-white" *ngIf="approvalStatus !== 'APPROVED'">
+      <input
+        class="form-check-input"
+        type="checkbox"
+        id="holidaySwitch"
+        [(ngModel)]="isHolidayEnabled"
+      />
+      <label class="form-check-label small" for="holidaySwitch">
+        Enable Weekends / Holidays
+      </label>
+    </div>
+  </div>
+
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0 table-striped table-bordered text-sm">
+        <thead class="table-dark text-light mb-0 p-1">
+          <tr>
+            <th >Date</th>
+            <th >Day</th>
+            <th >Work Hours</th>
+            <th >Project Description</th>
+            <th >Leave/Holiday</th>
+          </tr>
+        </thead>
+     
+        <tbody>
+              <tr
+                  *ngFor="let d of currentMonthDays; let i = index"
+                  [class.weekend-row]="d.isWeekend && !isHolidayEnabled">
+                  
+                <td class="text-left fw-semibold text-primary">{{ d.date }}</td>
+                <td
+                  class="text-left fw-semibold"
+                  [class.text-danger]="d.isWeekend && !isHolidayEnabled">
+                  {{ d.day }}
+                </td>
+
+                <td *ngIf="approvalStatus !== 'APPROVED'">
+                    <input 
+                    type="number"
+                    placeholder="Hrs"
+                    class="form-control form-control-sm text-center hours-input" 
+                    [ngStyle]="{
+                                'background-color':
+                                  d.leave_or_holiday
+                                    ? '#cccccc'                              
+                                                         
+                                      : (d.isHoliday || (d.isWeekend && !d.weekendOverride && !isHolidayEnabled))
+                                        ? '#f0d1d1'                          
+                                        : '#ffffff'
+                            }"
+
+                    [(ngModel)]="d.hours"
+                    [disabled]="d.leave_or_holiday || (d.isWeekend && !isHolidayEnabled)"
+                    (input)="totalHours = getTotalHours()"
+                    min="0"
+                    max="500"
+                    />
+                </td>
+                 <td *ngIf="approvalStatus === 'APPROVED'"
+                   class="text-center ">
+                  {{ d.hours || 'N/A'}}
+                    
+                </td>
+                  
+                <td *ngIf="approvalStatus !== 'APPROVED'">
+                    <textarea
+                      class="form-control form-control-sm"
+                      rows="2"
+                      placeholder="Enter project description"
+                      [ngStyle]="{
+                      'background-color': d.leave_or_holiday 
+                                ? '#cccccc'                         
+                                : (d.isHoliday || (d.isWeekend && !d.weekendOverride && !isHolidayEnabled)) 
+                                  ? '#f0d1d1'                       
+                                  : '#ffffff' 
+                      }"
+                      [(ngModel)]="d.description"
+                      [disabled]="d.leave_or_holiday || (d.isWeekend && !isHolidayEnabled) || approvalStatus == 'APPROVED'"
+                      style="resize:none;"
+                      (input)="totalHours = getTotalHours()"
+                    ></textarea>
+                </td>
+                <td *ngIf="approvalStatus === 'APPROVED'"
+                   class="text-center ">
+                  {{ d.description || 'N/A'}}
+                    
+                </td>
+                
+                <td class="text-center">
+                    <input type="checkbox"
+                          class="form-check-input"
+                          [(ngModel)]="d.leave_or_holiday"
+                          [ngModelOptions]="{standalone: true}"
+                          (change)="onLeaveHolidayToggle(d)" 
+                          [disabled] ="approvalStatus === 'APPROVED'"
+                          />
+                </td>
+              </tr>
+              <tr class="table-info fw-bold">
+                <td colspan="2" class="text-end">Total Hours:</td>
+                <td class="text-center">{{ getTotalHours() || totalHours }}</td>
+                <td colspan="3"></td>
+              </tr>
+        </tbody>
+      </table>
+       
+      <!-- Footer Buttons -->
+      <div class="d-flex justify-content-end gap-2 mt-4 me-3 mb-3">
+        <button
+          type="button"
+          class="btn btn-danger rounded-pill px-4 shadow-sm"
+          (click)="goBack()">
+          <i class="bi bi-arrow-left-circle me-1"></i> Back
+        </button>
+
+        <button 
+          *ngIf="canEdit"
+          type="button"
+          class="btn btn-primary rounded-pill px-4 shadow-sm"
+          (click)="savePMSData()">
+          <i class="bi bi-check2-circle me-1"></i> Update
+        </button>
+         <!-- [disabled] ="approvalStatus === 'APPROVED'" -->
+         <button *ngIf="canSendApproval"
+         
+          type="button"
+          class="btn btn-warning rounded-pill px-4 shadow-sm"
+          (click)="sendForApproval()">
+          <i class="bi bi-check2-circle me-1"></i> Send for Approval
+        </button>
+
+      </div>
+    </div>
+  </div>
+</div>

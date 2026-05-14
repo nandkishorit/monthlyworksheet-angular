@@ -1,0 +1,21 @@
+<div class="navbar-custom" *ngIf="showHeaderFooter">
+  <app-header></app-header>
+</div>
+
+<div class="left-side-menu" *ngIf="showHeaderFooter">
+  <app-sidebar></app-sidebar>
+</div>
+
+<!-- 🔹 Page Content -->
+<div class="content-page">
+  <div class="content">
+   <router-outlet></router-outlet>
+  </div>
+</div>
+
+
+<!-- <div *ngIf="showHeaderFooter">
+  <app-footer></app-footer>
+</div> -->
+
+

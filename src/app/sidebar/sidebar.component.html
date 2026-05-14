@@ -1,0 +1,97 @@
+
+    <div class="h-100" data-simplebar>
+        <div class="user-box text-center">
+            <img src='assets/images/users/user-1.jpg' alt="user-img" title="Mat Helme" class="rounded-circle avatar-md">
+            <div class="dropdown">
+                <a href="javascript: void(0);" class="text-dark dropdown-toggle h5 mt-2 mb-1 d-block"
+                    data-bs-toggle="dropdown">Geneva Kennedy</a>
+                <div class="dropdown-menu user-pro-dropdown">
+
+                    <a href="javascript:void(0);" class="dropdown-item notify-item">
+                        <i class="fe-user me-1"></i>
+                        <span>My Account</span>
+                    </a><Canvas>
+                    </Canvas>
+
+                    <a href="javascript:void(0);" class="dropdown-item notify-item">
+                        <i class="fe-settings me-1"></i>
+                        <span>Settings</span>
+                    </a>
+
+                    <!-- item-->
+                    <a href="javascript:void(0);" class="dropdown-item notify-item">
+                        <i class="fe-lock me-1"></i>
+                        <span>Lock Screen</span>
+                    </a>
+
+                    <!-- item-->
+                    <a href="javascript:void(0);" class="dropdown-item notify-item">
+                        <i class="fe-log-out me-1"></i>
+                        <span>Logout</span>
+                    </a>
+
+                </div>
+            </div>
+            <p class="text-muted">Admin Head</p>
+        </div>
+
+        
+        <div id="sidebar-menu">
+
+            <ul id="side-menu">
+                <!-- <li class="menu-title">Navigation</li> -->
+                
+                <li>
+                    <a routerLink="/dashboard">
+                        <i data-feather="bookmark"></i>
+                        <span> Dashboard</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a routerLink="/project">
+                        <i data-feather="bookmark"></i>
+                        <span> Work Order</span>
+                    </a>
+                </li>
+
+                 <!-- <li>
+                    <a href="/assignedmembers">
+                        <i data-feather="bookmark"></i>
+                        <span>Assigend Members</span>
+                    </a>
+                </li> -->
+
+                <li *ngIf="role === 'manager'">
+                    <a routerLink="/users">
+                        <i data-feather="bookmark"></i>
+                        <span> Users</span>
+                    </a>
+                </li>
+               
+                 <li *ngIf="role === 'manager'">
+                    <a routerLink="/reports">
+                        <i data-feather="bookmark"></i>
+                        <span> Reports </span>
+                    </a>
+                </li>
+
+                <!-- <li *ngIf="role === 'manager'">
+                    <a routerLink="/assignedusers">
+                        <i data-feather="bookmark"></i>
+                        <span>Assigned Users</span>
+                    </a>
+                </li> -->
+
+                <!-- <li *ngIf="role === 'developer'">
+                    <a routerLink="/worksheet">
+                        <i data-feather="bookmark"></i>
+                        <span>Work Sheet</span>
+                    </a>
+                </li> -->
+
+
+            </ul>
+        </div>
+        <div class="clearfix"></div>
+    </div>

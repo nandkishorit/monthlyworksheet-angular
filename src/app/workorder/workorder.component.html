@@ -1,0 +1,162 @@
+<!-- Breadcrumb -->
+<div class="page-title-box d-flex justify-content-between align-items-center mb-4">
+  <h4 class="mb-0 text-primary ">📑 Work Orders</h4>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item"><a href="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Work Orders</li>
+    </ol>
+  </nav> 
+</div>
+<!-- Filters -->
+<div class="card shadow-sm border-0 rounded-3 mb-3">
+  <div class="card-body" style="overflow: visible;">
+    <form class="row g-3" [formGroup]="filterForm">
+      <div class="col-md-3">
+        <label class="form-label fw-semibold">Financial Year</label>
+        <select class="form-select" formControlName="year">
+          <option [ngValue]="null">All Year</option>
+          <option *ngFor="let fy of financialYears" [value]="fy">
+            {{ fy }}
+          </option>
+        </select>
+      </div>
+   
+      <div class="col-md-3">
+        <label class="form-label">Month</label>
+         <div class="custom-multi-select" style="position: relative;">
+        
+          <div class="selected-tags"
+               (click)="toggleDropdown()">
+            <ng-container *ngIf="monthsControl?.value?.length; else placeholder">
+              <span class="tag"
+                    *ngFor="let month of monthsControl?.value">
+                {{ month }}
+                <span class="remove"
+                      (click)="remove(month); $event.stopPropagation()">×</span>
+              </span>
+            </ng-container>
+
+            <ng-template #placeholder>
+              <span class="text-muted">Select Month</span>
+            </ng-template>
+
+          </div>
+          
+          <div class="dropdown-panel" style="position: absolute; z-index: 9999;"
+               *ngIf="isDropdownOpen">
+              <input type="text"
+                   class="form-control mb-2"
+                   placeholder="Search..."
+                   (keyup)="filterMonths($event)">
+
+            <div class="form-check"
+                 *ngFor="let month of filteredMonths">
+
+              <input class="form-check-input"
+                     type="checkbox"
+                     [checked]="isSelected(month)"
+                     (change)="toggleMonth(month)">
+
+              <label class="form-check-label">
+                {{ month }}
+              </label>
+
+            </div>
+
+            <div class="text-primary small mt-2"
+                 (click)="toggleAll()"
+                 style="cursor:pointer">
+              {{ isAllSelected() ? 'Clear All' : 'Select All' }}
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+     
+      <div class="col-md-3">
+        <label class="form-label fw-semibold">Project</label>
+        <input type="text"
+               class="form-control"
+               placeholder="Search Project"
+               formControlName="project">
+      </div>
+
+      <!-- Buttons -->
+      <div class="col-md-3 d-flex align-items-start justify-content-end" style="padding-top:31px">
+        <button type="button"
+                class="btn btn-outline-danger me-2"
+                (click)="resetFilters()">
+          🔄 Reset
+        </button>
+
+        <button type="button"
+                class="btn btn-outline-success"
+                (click)="exportToExcel()">
+          ⬇ Export
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+
+<div class="card shadow-lg border-0 rounded-3">
+  <!-- Header -->
+  <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center">
+    <span class="mb-0 text-dark">
+      🗓️ Monthly Time Sheet
+    </span>
+    <div class="d-flex align-items-center gap-3">
+      <span class="badge rounded-pill bg-primary px-3 py-2">
+        Total: {{ workOrderLists.length }}
+      </span>
+      <!-- <button type="button" class="btn btn-success btn-sm px-3" (click)="createOrder()">
+        + Create Time Sheet
+      </button> -->
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0 table-striped table-bordered table-sm text-sm">
+        <thead class="table-dark text-light">
+          <tr>
+            <th class="text-center">#</th>
+            <th>WO</th>
+            <th>WO Title</th>
+            <th>Work Time (hrs)</th>
+            <th>Start Date</th>
+            <th>Month</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr *ngFor="let order of workOrderLists; let i = index" class="border-bottom">
+            <td class="text-center ">{{ i + 1 }}</td>
+            <td><span class="text-danger ">{{ order.work_order_id }}</span></td>
+            <td class="text-black">{{ order.project_name }}</td>
+            <!-- <td>{{ order.project_description }}</td> -->
+            <!-- <td>{{ order.billing_person }}</td> -->
+           
+            <td>
+              <span class="text-warning text-dark px-3 py-2">{{ order.total_hours }}</span>
+            </td>
+            <td><span class="text-primary">{{ order.start_date | date:'dd-MM-yyyy' }}</span></td>
+            <td><span class="text-success">{{ order.month }}</span></td>
+          </tr>
+          <tr *ngIf="workOrderLists.length === 0">
+            <td colspan="8" class="text-center text-muted py-3">
+              🚫 No Work Orders Found
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+

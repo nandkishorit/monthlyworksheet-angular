@@ -1,0 +1,328 @@
+/* You can add global styles to this file, and also import other style files */
+@import 'sweetalert2/dist/sweetalert2.min.css';
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif !important; }
+/* Full Page Section */
+
+.login-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  //background: linear-gradient(135deg, #4e54c8, #8f94fb);
+  font-family: 'Segoe UI', sans-serif;
+  padding: 20px;
+  width:50%;
+  margin-left:120px;
+}
+
+
+
+/* Wrapper: Image + Card */
+.login-wrapper {
+  display: flex;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0px 10px 30px rgba(0,0,0,0.2);
+  overflow: hidden;
+  width: 900px;
+  max-width: 100%;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Left Image Section */
+.login-image {
+  flex: 1;
+  background: #f7f8ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.login-image img {
+  width: 100%;
+  max-width: 400px;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Right Form Card */
+.login-card {
+  flex: 1;
+  padding: 20px;
+  text-align: center;
+}
+
+/* Title & Subtitle */
+.login-card .title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.login-card .subtitle {
+  font-size: 15px;
+  color: #666;
+  margin-bottom: 25px;
+}
+
+/* Form Groups */
+.form-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
+  color: #444;
+}
+
+/* Input Styling */
+.input-wrapper {
+  position: relative;
+}
+
+.input-wrapper .icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #777;
+  font-size: 14px;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 12px 12px 12px 38px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  outline: none;
+  transition: all 0.3s;
+  font-size: 14px;
+}
+
+.input-wrapper input:focus {
+  border-color: #4e54c8;
+  box-shadow: 0px 0px 6px rgba(78, 84, 200, 0.4);
+}
+
+/* Button */
+.btn-login {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #4e54c8, #8f94fb);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 10px;
+}
+
+.btn-login:hover {
+  background: linear-gradient(135deg, #3a3fb3, #6f76e5);
+  transform: translateY(-2px);
+}
+
+/* Extra Links */
+.extra-links {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.extra-links a {
+  font-size: 13px;
+  color: #4e54c8;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.extra-links a:hover {
+  text-decoration: underline;
+}
+.mtsl-logo{
+    height:70px;
+}
+.error-text {
+  display: block;
+  font-size: 13px;
+  font-weight: 600; /* bold */
+  letter-spacing: 0.3px;
+  color:red;
+}
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.card {
+  transition: 0.3s ease;
+}
+
+// .card:hover {
+//   transform: translateY(-6px);
+// }
+
+.chart-wrapper {
+  min-height: 350px;
+}
+
+.stat-card {
+  overflow: hidden;
+}
+
+.dashboard-wrapper {
+  background: linear-gradient(to right, #f4f6f9, #eef2f7);
+  min-height: 100vh;
+}
+
+.kpi-card {
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-6px);
+}
+
+.kpi-icon {
+  font-size: 3rem;
+  position: absolute;
+  right: 20px;
+  bottom: 15px;
+  opacity: 0.2;
+}
+
+.card {
+  transition: 0.3s ease;
+}
+
+// .card:hover {
+//   transform: translateY(-4px);
+// }
+
+.dashboard-bg {
+  background: #f4f6f9;
+  min-height: 100vh;
+  margin-top:40px;
+}
+
+.kpi-card {
+  border-radius: 16px;
+  border: none;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  transition: 0.3s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-5px);
+}
+
+.kpi-icon {
+  font-size: 2.8rem;
+  position: absolute;
+  right: 15px;
+  bottom: 10px;
+  opacity: 0.25;
+}
+
+.chart-card {
+  border-radius: 16px;
+  border: none;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  padding: 10px;
+}
+
+.notification-badge {
+  font-size: 11px;
+  padding: 5px 7px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.btn-warning:hover {
+  background-color: #ffc107;
+  transform: scale(1.05);
+  transition: 0.2s ease-in-out;
+}
+/*******************13-02-26************************/
+.notification-wrapper {
+  transition: all 0.6s ease-in-out;
+}
+
+.slide-out {
+  transform: translateX(120%) scale(0.95);
+  opacity: 0;
+}
+
+.slide-in {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/************************/
+.flip-card {
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 160px;
+  transition: transform 0.7s ease-in-out;
+  transform-style: preserve-3d;
+}
+
+.flip-card-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 160px;
+  backface-visibility: hidden;
+  border-radius: 20px;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+.flip-icon {
+  transition: transform 0.6s ease;
+}
+
+.flip-card:hover .flip-icon {
+  transform: rotate(180deg);
+}
+/******************19-02-26*********************/
+
+
+
+
+
+
+
+
+
+
+
+
